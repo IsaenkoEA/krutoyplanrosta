@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavender EdTech | Стратегия мирового лидерства</title>
+    <!-- Шрифты и иконки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf9ff;
+            color: #2d2d3a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        :root {
+            --lavender-light: #f0eaff;
+            --lavender: #d9c9ff;
+            --lavender-dark: #b69fda;
+            --lavender-accent: #9b7bb5;
+            --text-dark: #2a2536;
+            --text-soft: #4a4458;
+            --bg-soft: #ffffff;
+            --shadow: 0 10px 30px -10px rgba(155, 123, 181, 0.2);
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--lavender-dark);
+            border-radius: 4px;
+        }
+
+        .accent-text {
+            color: var(--lavender-accent);
+            font-weight: 600;
+        }
+
+        .card {
+            background: var(--bg-soft);
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(181, 159, 218, 0.2);
+            transition: transform 0.2s ease;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--lavender-dark);
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px -8px var(--lavender-dark);
+        }
+        .btn:hover {
+            background: var(--lavender-accent);
+            box-shadow: 0 12px 20px -10px var(--lavender-accent);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--lavender-dark);
+            color: var(--lavender-dark);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: var(--lavender-light);
+            border-color: var(--lavender-accent);
+            color: var(--lavender-accent);
+        }
+
+        /* Шапка */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .hero-content {
+            flex: 1 1 400px;
+        }
+        .hero-image {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+        .hero-image i {
+            font-size: 12rem;
+            color: var(--lavender);
+            filter: drop-shadow(0 10px 10px rgba(155,123,181,0.2));
+        }
+
+        .team-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        .tag {
+            background: var(--lavender-light);
+            color: var(--lavender-accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Сетки */
+        .grid-2, .grid-3, .grid-4 {
+            display: grid;
+            gap: 2rem;
+        }
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        /* Дорожные карты */
+        .roadmap-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .roadmap-col {
+            flex: 1 1 400px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 40px;
+            padding: 2rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--lavender-light);
+        }
+        .roadmap-col h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--lavender-accent);
+        }
+        .roadmap-step {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            align-items: flex-start;
+        }
+        .step-marker {
+            width: 40px;
+            height: 40px;
+            background: var(--lavender);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        .step-info p {
+            margin-top: 0.3rem;
+            color: var(--text-soft);
+        }
+
+        /* Цены и продукты */
+        .price-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--lavender-light);
+        }
+        .price-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--lavender-accent);
+            margin: 1rem 0;
+        }
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-soft);
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .compare-table th {
+            background: var(--lavender-light);
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        .compare-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid #f0eaff;
+        }
+        .compare-table i {
+            color: var(--lavender-accent);
+            width: 24px;
+            margin-right: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: var(--lavender-dark);
+            font-size: 2rem;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: var(--lavender-accent);
+            transform: scale(1.1);
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: #7b6b8f;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 2.2rem; }
+            .hero { flex-direction: column; text-align: center; }
+            h2:after { left: 50%; transform: translateX(-50%); width: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Герой -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="tag" style="margin-bottom: 1rem;">🚀 глобальный EdTech стартап</span>
+                <h1>Мы создаём самую прибыльную в мире EdTech-компанию для бизнеса</h1>
+                <p style="font-size: 1.2rem; color: var(--text-soft); margin-bottom: 2rem;">
+                    Три педагогических дизайнера, три языка (китайский, английский, обществознание), три PhD in Education (Хельсинки / топ-университеты) — наша команда объединена целью: революция в корпоративном обучении через интеллектуальные платформы и научную экспертизу.
+                </p>
+                <div class="team-tags">
+                    <span class="tag"><i class="fas fa-language"></i> Китайский + педдизайн</span>
+                    <span class="tag"><i class="fas fa-language"></i> Английский + L&D</span>
+                    <span class="tag"><i class="fas fa-globe"></i> Обществознание + методология</span>
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="#roadmaps" class="btn">Стратегия 5/10 лет</a>
+                    <a href="#contact" class="btn btn-outline">Обсудить с нами</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+        </section>
+
+        <!-- Наша миссия и преимущество -->
+        <section style="margin: 4rem 0;">
+            <h2>Наше преимущество</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fas fa-graduation-cap" style="font-size: 2.5rem; color: var(--lavender-dark); margin-bottom: 1rem;"></i>
+                    <h3>Тройное PhD</h3>
+                    <p>Все три основательницы защищают диссертации в топовых мировых университетах (Хельсинки и др.). Это не просто степени — это R&D-центр внутри компании, который создаёт наукоёмкие продукты с доказанной эффективностью.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-language" style="font-size: 2.5rem; color: var(--lavender-dark); margin-bottom: 1rem;"></i>
+                    <h3>Лингво-культурный мост</h3>
+                    <p>Китайский + английский + русский позволяют нам разрабатывать решения для глобальных корпораций, адаптируя контент под локальные рынки без потери качества.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-rocket" style="font-size: 2.5rem; color: var(--lavender-dark); margin-bottom: 1rem;"></i>
+                    <h3>Скорость старта</h3>
+                    <p>Мы регистрируем ИП и ООО хоть завтра. Никаких «двух лет раскачки» — только интенсивное движение к лидерству.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Дорожные карты: 5 и 10 лет -->
+        <section id="roadmaps" style="margin: 5rem 0;">
+            <h2>Дорожные карты</h2>
+            <div class="roadmap-container">
+                <!-- Экстремальный 5-летний план -->
+                <div class="roadmap-col">
+                    <h3>🚀 5 лет — экстремальный рывок</h3>
+                    <div class="roadmap-step">
+                        <div class="step-marker">1</div>
+                        <div class="step-info">
+                            <strong>Год 1:</strong> Регистрация ИП/ООО, MVP платформы (конструктор + аналитика), консалтинг для среднего бизнеса (150-300 тыс. ₽/проект). Запуск LinkedIn и Telegram. Поступление в PhD.
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-marker">2</div>
+                        <div class="step-info">
+                            <strong>Год 2:</strong> Посевной раунд $1-2M, юрлицо в США, первые платные клиенты в США/Европе (SaaS от $999/мес). Публикации в международных журналах.
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-marker">3</div>
+                        <div class="step-info">
+                            <strong>Год 3:</strong> Раунд Series A ($8-12M), выход в Азию, Enterprise-тарифы ($25k-50k/мес). Команда 50+ чел.
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-marker">4</div>
+                        <div class="step-info">
+                            <strong>Год 4:</strong> R&D-центр в Европе, защита PhD, контракты с Fortune 500 (средний чек $200k+/год).
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-marker">5</div>
+                        <div class="step-info">
+                            <strong>Год 5:</strong> IPO или выход на оценку $1.5-2 млрд. Мы — учредители глобальной компании.
+                        </div>
+                    </div>
+                </div>
+                <!-- Реалистичный 10-летний план -->
+                <div class="roadmap-col">
+                    <h3>🌱 10 лет — устойчивое доминирование</h3>
+                    <div class="roadmap-step">
+                        <div class="step-marker">1-3</div>
+                        <div class="step-info">
+                            <strong>Годы 1-3:</strong> Бутстреппинг: услуги педдизайна (до 1,5 млн ₽/проект), курсы ДПО (40-80 тыс. ₽), гранты (Фонд содействия до 4 млн ₽). Постепенная разработка платформы.
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-marker">4-6</div>
+                        <div class="step-info">
+                            <strong>Годы 4-6:</strong> Запуск SaaS для РФ/СНГ (от 50 тыс. ₽/мес), раунд A ($2-4M), защита PhD, постдокторантура. Первые международные пилоты.
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-marker">7-8</div>
+                        <div class="step-info">
+                            <strong>Годы 7-8:</strong> Офис в Дубае/Сингапуре, раунд B ($15-20M), enterprise-контракты ($50-150k/год), M&A.
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-marker">9-10</div>
+                        <div class="step-info">
+                            <strong>Годы 9-10:</strong> Топ-3 мировых поставщика, выручка $300-500M, оценка $5-8 млрд, путь к статусу самой прибыльной компании в мире.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Продукты и цены по этапам -->
+        <section style="margin: 4rem 0;">
+            <h2>Продукты и цены</h2>
+            <p style="margin-bottom: 2rem;">Гибкие форматы под любую стадию развития бизнеса</p>
+            <div class="grid-4">
+                <div class="price-card">
+                    <h4>Консалтинг</h4>
+                    <p>Аудит обучения, разработка стратегии</p>
+                    <div class="price">150-400 тыс ₽</div>
+                    <p><small>ЦА: средний бизнес (100-500 чел)</small></p>
+                </div>
+                <div class="price-card">
+                    <h4>Курсы ДПО</h4>
+                    <p>Повышение квалификации для методистов</p>
+                    <div class="price">40-80 тыс ₽</div>
+                    <p><small>Физлица, стартапы</small></p>
+                </div>
+                <div class="price-card">
+                    <h4>SaaS Базовый</h4>
+                    <p>LMS + конструктор, до 100 чел</p>
+                    <div class="price">50-80 тыс ₽/мес</div>
+                    <p><small>Малый бизнес</small></p>
+                </div>
+                <div class="price-card">
+                    <h4>SaaS Про</h4>
+                    <p>Расширенная аналитика, API</p>
+                    <div class="price">150-250 тыс ₽/мес</div>
+                    <p><small>Средний бизнес</small></p>
+                </div>
+                <div class="price-card">
+                    <h4>Enterprise</h4>
+                    <p>Интеграции, выделенный сервер</p>
+                    <div class="price">от $25k/мес</div>
+                    <p><small>Крупный бизнес (500+ чел)</small></p>
+                </div>
+                <div class="price-card">
+                    <h4>Research</h4>
+                    <p>Исследования эффективности под ключ</p>
+                    <div class="price">$100-300k</div>
+                    <p><small>Глобальные корпорации</small></p>
+                </div>
+                <div class="price-card">
+                    <h4>White label</h4>
+                    <p>Платформа под брендом заказчика</p>
+                    <div class="price">от $500k + роялти</div>
+                    <p><small>Крупные интеграторы</small></p>
+                </div>
+                <div class="price-card">
+                    <h4>Гранты</h4>
+                    <p>Фонд содействия, Horizon Europe</p>
+                    <div class="price">до 4 млн ₽ / €2-3M</div>
+                    <p><small>Научно-технические проекты</small></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Оргформа: ИП vs ООО (с акцентом на быстрый старт) -->
+        <section style="margin: 4rem 0;">
+            <h2>Выбор юр. формы</h2>
+            <p style="margin-bottom: 1.5rem;"><span class="accent-text">★ Мы готовы открыть ИП или ООО хоть завтра</span> — никаких задержек. Ниже анализ для осознанного решения.</p>
+            <div style="overflow-x: auto;">
+                <table class="compare-table">
+                    <thead>
+                        <tr><th>ИП</th><th>ООО</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><i class="fas fa-check-circle" style="color:#62b56b;"></i> Быстрая регистрация (до 3 дней)</td><td><i class="fas fa-check-circle" style="color:#62b56b;"></i> Ответственность в пределах уставного капитала</td></tr>
+                        <tr><td><i class="fas fa-check-circle" style="color:#62b56b;"></i> Меньше отчётности</td><td><i class="fas fa-check-circle" style="color:#62b56b;"></i> Легче привлечь инвестиции</td></tr>
+                        <tr><td><i class="fas fa-check-circle" style="color:#62b56b;"></i> Простой вывод денег</td><td><i class="fas fa-check-circle" style="color:#62b56b;"></i> Выше статус для крупных клиентов</td></tr>
+                        <tr><td><i class="fas fa-exclamation-triangle" style="color:#e6a017;"></i> Личное имущество под риском</td><td><i class="fas fa-exclamation-triangle" style="color:#e6a017;"></i> Больше бухгалтерской отчётности</td></tr>
+                        <tr><td><i class="fas fa-exclamation-triangle" style="color:#e6a017;"></i> Сложнее получить образовательную лицензию</td><td><i class="fas fa-check-circle" style="color:#62b56b;"></i> Лицензирование проще</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1.5rem;">Стратегия: стартуем с ИП для скорости, на этапе масштабирования и получения лицензии переходим в ООО.</p>
+        </section>
+
+        <!-- Каналы роста -->
+        <section style="margin: 4rem 0;">
+            <h2>Каналы роста</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fab fa-linkedin" style="font-size: 2.5rem; color: var(--lavender-dark);"></i>
+                    <h3 style="margin: 1rem 0;">LinkedIn (англ.)</h3>
+                    <p>Публикации исследований, кейсы, привлечение первых зарубежных клиентов и инвесторов. Личные бренды фаундеров.</p>
+                </div>
+                <div class="card">
+                    <i class="fab fa-telegram" style="font-size: 2.5rem; color: var(--lavender-dark);"></i>
+                    <h3 style="margin: 1rem 0;">Telegram / VK</h3>
+                    <p>Русскоязычное комьюнити, образовательный контент, анонсы вебинаров, партнёрские программы.</p>
+                </div>
+                <div class="card">
+                    <i class="fab fa-youtube" style="font-size: 2.5rem; color: var(--lavender-dark);"></i>
+                    <h3 style="margin: 1rem 0;">YouTube</h3>
+                    <p>Разборы трендов EdTech, интервью с экспертами, влоги с конференций — создаём экспертный контент.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-trophy" style="font-size: 2.5rem; color: var(--lavender-dark);"></i>
+                    <h3 style="margin: 1rem 0;">Гранты</h3>
+                    <p>Фонд содействия инновациям (до 4 млн ₽), Horizon Europe (€2-3M), гранты мэра и др. — финансирование разработок.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-certificate" style="font-size: 2.5rem; color: var(--lavender-dark);"></i>
+                    <h3 style="margin: 1rem 0;">Образовательная лицензия</h3>
+                    <p>Позволит выдавать удостоверения и дипломы, участвовать в тендерах на гособучение.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-handshake" style="font-size: 2.5rem; color: var(--lavender-dark);"></i>
+                    <h3 style="margin: 1rem 0;">Партнёрства</h3>
+                    <p>HR-агентства, консалтинговые компании, интеграторы — расширяем каналы продаж.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Призыв к действию / Контакты -->
+        <section id="contact" style="text-align: center; background: var(--lavender-light); border-radius: 48px; padding: 3rem 2rem; margin: 4rem 0;">
+            <h2 style="color: var(--text-dark);">Готовы создавать будущее образования?</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 1.5rem auto;">Если вы — бизнес, которому нужны современные образовательные решения, или инвестор, разделяющий нашу миссию, — напишите нам!</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#" class="btn">Telegram <i class="fab fa-telegram"></i></a>
+                <a href="#" class="btn btn-outline">WhatsApp <i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="btn btn-outline">LinkedIn <i class="fab fa-linkedin"></i></a>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Lavender EdTech — команда трёх PhD. Все права защищены. Светлое лавандовое будущее начинается сегодня.</p>
+        </footer>
+    </div>
+</body>
+</html>
